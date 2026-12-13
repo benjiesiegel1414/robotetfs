@@ -75,7 +75,7 @@ const BOT=(s=40,id="m")=>`<svg class="bot" width="${s}" height="${s}" viewBox="0
 const MARK=(id)=>`<a class="mark" href="/" aria-label="RobotETFs home">${BOT(40,id)}<b>Robot<span>ETFs</span></b></a>`;
 
 /* ---------- layout ---------- */
-const NETWORK=[["TopETFs","topetfs.com"],["TopDividendETFs","topdividendetfs.com"],["TopDividendETFsPRO","topdividendetfspro.com"],["WeeklyETFs","weeklyetfs.com"],["MonthlyETFs","monthlyetfs.com"],["GrowthETFs","growthetfs.com"],["PhotonicsETFs","photonicsetfs.com"],["ETFTotalReturns","etftotalreturns.com"],["TopDividendTools","topdividendtools.com"],["DividendProjection","dividendprojection.com"]];
+const NETWORK=[["TopETFs","topetfs.com"],["TopDividendETFs","topdividendetfs.com"],["TopDividendETFsPRO","topdividendetfspro.com"],["WeeklyETFs","weeklyetfs.com"],["MonthlyETFs","monthlyetfs.com"],["GrowthETFs","growthetfs.com"],["PhotonicsETFs","photonicsetfs.com"],["ETFTotalReturns","etftotalreturns.com"],["TopDividendTools","topdividendtools.com"],["DividendProjection","dividendprojection.com"],["EverythingETFs","everythingetfs.com"]];
 const NAV=[["All ETFs","/#rankings"],["Humanoid","/humanoid-robot-etfs"],["Compare","/compare/"],["Guides","/blog"],["About","/about"],["Advertise","/advertise"]];
 const OG=SITE+"/robotetfs.png";
 function head({title,desc,canonical,type="website",ld,faq,extra="",og=OG}){
