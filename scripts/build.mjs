@@ -462,5 +462,7 @@ out["robots.txt"]=`User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
 out["CNAME"]="robotetfs.com\n";
 out[".nojekyll"]="";
 out["favicon.svg"]=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F7F8"/><stop offset="1" stop-color="#A9B0B5"/></linearGradient></defs><line x1="32" y1="5" x2="32" y2="12" stroke="#6B7378" stroke-width="3"/><circle cx="32" cy="4.5" r="3.6" fill="#5E8C61"/><rect x="8" y="12" width="48" height="40" rx="11" fill="url(#s)" stroke="#6B7378" stroke-width="2"/><rect x="15" y="22" width="34" height="14" rx="7" fill="#2F4F3A"/><circle cx="25" cy="29" r="3.6" fill="#9BE3A8"/><circle cx="39" cy="29" r="3.6" fill="#9BE3A8"/><path d="M24 43h16" stroke="#6B7378" stroke-width="2.5" stroke-linecap="round"/><rect x="3" y="26" width="5" height="12" rx="2" fill="#C8B89A"/><rect x="56" y="26" width="5" height="12" rx="2" fill="#C8B89A"/></svg>`;
+// The advertise page is a standalone media kit kept in scripts/advertise-page.html (same layout on every site in the network).
+{const ap=path.join(ROOT,"scripts","advertise-page.html");if(fs.existsSync(ap))out["advertise.html"]=fs.readFileSync(ap,"utf8");}
 for(const [f,c] of Object.entries(out)){const p=path.join(ROOT,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,c);}
 console.log(`Built ${Object.keys(out).length} files: ${FUNDS.length} funds, ${PAIRS.length} comparisons, ${ARTICLES.length} guides.`);
