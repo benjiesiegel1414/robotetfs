@@ -309,7 +309,7 @@ for(const f of FUNDS){
   const p=f.prof||{style:"",about:`${f.name} is a ${f.fo.name.toLowerCase()} ETF from ${f.issuer}.`,watch:"Check the issuer's website for the latest holdings and strategy details."};
   const lev=f.focus==="leveraged";
   const cef=/closed-end/i.test(f.name+" "+((f.prof&&f.prof.style)||""));
-  const faq=[[`What is ${f.ticker}?`,`${f.ticker} is the ${f.name}, a ${f.fo.name.toLowerCase()} ETF from ${f.issuer}. ${p.about}`],
+  const faq=[[`What is ${f.ticker}?`,/closed-end/i.test(f.name)?`${f.ticker} is ${f.name.replace(/\s*\(Closed-End Fund\)/i,"")}, a closed-end fund from ${f.issuer} in the ${f.fo.name} category. ${p.about}`:`${f.ticker} is the ${f.name}, a ${f.fo.name.toLowerCase()} ETF from ${f.issuer}. ${p.about}`],
    [`What is ${f.ticker}'s expense ratio?`,f.exp!=null?`${f.ticker} charges ${fExp(f.exp)} a year, about $${(f.exp*100).toFixed(0)} for every $10,000 invested.`:"Check the fund's prospectus for its current expense ratio."],
    [`How big is ${f.ticker}?`,f.aum!=null?`${f.ticker} has about ${fAum(f.aum)} in assets under management, ${rankOf(f,"aum")} robotics ETFs by size.`:"Assets are not available yet."],
    [`Does ${f.ticker} pay a dividend?`,f.yld?`Yes. ${f.ticker} yields about ${fYld(f.yld)} and pays ${f.pays.toLowerCase()==="none yet"?"on an irregular schedule":f.pays.toLowerCase()}. Robotics ETFs are growth funds, so income is small.`:`${f.ticker} has not paid a meaningful dividend yet. Robotics ETFs are growth funds, so income is usually small.`],
